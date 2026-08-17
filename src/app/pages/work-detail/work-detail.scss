@@ -1,0 +1,224 @@
+:host {
+  position: relative;
+  z-index: 2;
+  display: block;
+}
+
+/* ================================ Intro =============================== */
+
+.intro {
+  padding-top: calc(var(--header-h) + 8vh);
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: clamp(2rem, 6vh, 4rem);
+  color: var(--fg-faint);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.back:hover {
+  color: var(--accent);
+}
+
+.intro__eyebrow {
+  display: block;
+  margin-bottom: 1.2rem;
+}
+
+.intro__title {
+  font-size: clamp(2.8rem, 11vw, 10rem);
+}
+
+.line {
+  display: block;
+}
+
+.intro__sub {
+  max-width: 30ch;
+  margin-top: clamp(1rem, 3vw, 2rem);
+  font-size: var(--step-3);
+  line-height: 1.15;
+  color: var(--fg-soft);
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.2rem, 3vw, 2.5rem);
+  margin-top: clamp(2.5rem, 7vw, 4.5rem);
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+
+.meta dt {
+  margin-bottom: 0.5rem;
+  color: var(--fg-faint);
+  font-size: 0.62rem;
+}
+
+.meta dd {
+  color: var(--fg-soft);
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+
+@media (max-width: 780px) {
+  .meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ================================ Bühne =============================== */
+
+.stage {
+  --reveal-y: 3rem;
+  padding-inline: var(--gutter);
+}
+
+.stage__art {
+  height: clamp(18rem, 62vh, 40rem);
+  border: 1px solid var(--line);
+}
+
+/* ================================ Text ================================ */
+
+.body__grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.body__summary {
+  position: sticky;
+  top: calc(var(--header-h) + 5vh);
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+  line-height: 1.25;
+  color: var(--fg);
+}
+
+.chapters {
+  display: grid;
+  gap: clamp(1.8rem, 4vw, 3rem);
+}
+
+.chapter {
+  display: grid;
+  gap: 0.9rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.chapter__label {
+  color: var(--accent);
+  font-size: 0.65rem;
+}
+
+.chapter__text {
+  max-width: 60ch;
+  color: var(--fg-soft);
+}
+
+@media (max-width: 900px) {
+  .body__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .body__summary {
+    position: static;
+  }
+}
+
+/* =============================== Metriken ============================= */
+
+.metrics {
+  padding-block: clamp(3rem, 8vh, 6rem);
+  border-block: 1px solid var(--line);
+}
+
+.metrics__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.metric__value {
+  font-size: var(--step-4);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.metric__label {
+  margin-top: 0.6rem;
+  color: var(--fg-faint);
+  font-size: 0.62rem;
+}
+
+@media (max-width: 700px) {
+  .metrics__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.live {
+  padding-top: clamp(2rem, 5vw, 3rem);
+}
+
+/* ========================= Nächstes Projekt =========================== */
+
+.next {
+  border-bottom: 1px solid var(--line);
+}
+
+.next__link {
+  display: grid;
+  gap: 0.6rem;
+  padding-block: clamp(2.5rem, 7vw, 5rem);
+  transition: padding-left 0.6s var(--ease-out);
+}
+
+.next__link:hover {
+  padding-left: clamp(0.5rem, 2vw, 2rem);
+}
+
+.next__label {
+  color: var(--fg-faint);
+  font-size: 0.62rem;
+}
+
+.next__title {
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.next__link:hover .next__title {
+  color: var(--accent);
+}
+
+.next__sub {
+  color: var(--fg-soft);
+  font-size: var(--step-0);
+}
+
+/* ================================= CTA ================================ */
+
+.cta__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.missing {
+  padding-top: calc(var(--header-h) + 14vh);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.missing .btn {
+  justify-self: start;
+  margin-top: 1rem;
+}

@@ -1,0 +1,47 @@
+<div class="shell">
+  <hr class="rule" />
+
+  <div class="cols">
+    <div class="col col--brand">
+      <p class="glyph serif">{{ site.monogram }}<span class="accent">.</span></p>
+      <p class="claim">{{ site.role }}<br />{{ site.location }}</p>
+    </div>
+
+    <nav class="col" aria-label="Fußnavigation">
+      <p class="eyebrow">Seite</p>
+      <ul>
+        @for (link of links; track link.fragment) {
+          <li><a class="link" routerLink="/" [fragment]="link.fragment">{{ link.label }}</a></li>
+        }
+      </ul>
+    </nav>
+
+    <div class="col">
+      <p class="eyebrow">Anderswo</p>
+      <ul>
+        @for (social of site.socials; track social.label) {
+          <li>
+            <a class="link" [href]="social.url" target="_blank" rel="noopener">{{ social.label }}</a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="col">
+      <p class="eyebrow">Formales</p>
+      <ul>
+        <li><a class="link" routerLink="/" fragment="impressum">Impressum</a></li>
+        <li><a class="link" routerLink="/" fragment="datenschutz">Datenschutz</a></li>
+      </ul>
+      <button type="button" class="top mono" (click)="toTop()">Nach oben ↑</button>
+    </div>
+  </div>
+
+  <p class="wordmark display" reveal aria-hidden="true">{{ site.name }}</p>
+
+  <div class="baseline mono">
+    <span>© {{ year }} {{ site.name }}</span>
+    <span>Handgebaut mit Angular · kein Template, kein Baukasten</span>
+    <span>{{ site.location }} · {{ site.since }}—{{ year }}</span>
+  </div>
+</div>

@@ -1,0 +1,270 @@
+<!-- ============================== Hero ============================== -->
+<header class="hero">
+  <div class="shell hero__grid">
+    <p class="eyebrow hero__eyebrow" reveal>
+      Studio · {{ site.location }} · seit {{ site.since }}
+    </p>
+
+    <h1 class="hero__title display">
+      <span class="hero__line" reveal="mask"><span>Software</span></span>
+      <span class="hero__line" reveal="mask" revealDelay="140">
+        <span><span class="serif italic accent">&amp;</span> Design</span>
+      </span>
+      <span class="hero__line hero__line--soft serif" reveal="mask" revealDelay="280">
+        <span>aus einer Hand</span>
+      </span>
+    </h1>
+
+    <div class="hero__aside" reveal revealDelay="520">
+      <p class="mono hero__aside-label">Gerade im Bau</p>
+      <p class="hero__roll serif">
+        <app-word-roll [words]="roles" />
+      </p>
+      <p class="hero__intro">{{ site.intro }}</p>
+    </div>
+
+    <div class="hero__actions" reveal revealDelay="620">
+      <a
+        class="btn btn--solid"
+        routerLink="/"
+        fragment="arbeiten"
+        [magnetic]="9"
+        data-cursor="Los"
+      >
+        Arbeiten ansehen
+      </a>
+      <a class="btn" [href]="'mailto:' + site.email" [magnetic]="9" data-cursor="Mail">
+        Projekt anfragen
+      </a>
+    </div>
+
+    <div class="hero__foot">
+      <p class="hero__manifest" reveal revealDelay="700">{{ site.manifest }}</p>
+      <span class="hero__scroll mono" aria-hidden="true">
+        scrollen
+        <span class="hero__scroll-rail"><i></i></span>
+      </span>
+    </div>
+  </div>
+</header>
+
+<!-- ============================= Laufband ============================ -->
+<app-marquee [items]="site.ticker" [speed]="42" />
+
+<!-- ============================= Arbeiten ============================ -->
+<section class="section works" id="arbeiten" aria-labelledby="works-title">
+  <div class="shell head">
+    <p class="eyebrow" reveal>Ausgewählte Arbeiten</p>
+    <h2 class="head__title display--sm" id="works-title" reveal="mask">
+      <span>Fünf Projekte,<br /><span class="serif italic">ein Anspruch</span></span>
+    </h2>
+    <p class="head__note lead" reveal revealDelay="180">
+      Von der B2B-Plattform bis zum Design-System. Jedes Projekt hat eine Fallstudie — mit
+      Ausgangslage, Entscheidungen und Ergebnis.
+    </p>
+  </div>
+
+  <app-works-rail [projects]="projects" />
+</section>
+
+<!-- ============================ Leistungen =========================== -->
+<section class="section caps" id="leistungen" aria-labelledby="caps-title">
+  <div class="shell">
+    <div class="head head--split">
+      <div>
+        <p class="eyebrow" reveal>Leistungen</p>
+        <h2 class="head__title display--sm" id="caps-title" reveal="mask">
+          <span>Vier Felder,<br />ein Werkzeugkasten</span>
+        </h2>
+      </div>
+      <p class="lead head__note" reveal revealDelay="150">
+        Ich arbeite als Ganzes statt als Zulieferer: Konzept, Gestaltung und Umsetzung liegen in
+        einer Hand — das spart Übersetzungsrunden und macht Entscheidungen schneller.
+      </p>
+    </div>
+
+    <ul class="caps__list">
+      @for (cap of capabilities; track cap.index; let i = $index) {
+        <li class="cap" reveal [revealDelay]="i * 90">
+          <div class="cap__row">
+            <span class="cap__index mono">{{ cap.index }}</span>
+            <h3 class="cap__title">{{ cap.title }}</h3>
+            <p class="cap__claim serif italic">{{ cap.claim }}</p>
+            <span class="cap__plus" aria-hidden="true"></span>
+          </div>
+          <div class="cap__panel">
+            <div class="cap__panel-inner">
+              <p class="cap__body">{{ cap.body }}</p>
+              <ul class="cap__items">
+                @for (item of cap.items; track item) {
+                  <li class="tag">{{ item }}</li>
+                }
+              </ul>
+            </div>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ============================== Studio ============================= -->
+<section class="section studio" id="studio" aria-labelledby="studio-title">
+  <div class="shell studio__grid">
+    <div class="studio__art" reveal>
+      <app-project-art class="studio__art-inner" [seed]="204" [palette]="'mono'" />
+      <p class="studio__art-cap mono">Selbstbildnis, generiert — Seed 204</p>
+    </div>
+
+    <div class="studio__text">
+      <p class="eyebrow" reveal>Studio</p>
+      <h2 class="studio__title display--sm" id="studio-title" reveal="mask">
+        <span>{{ site.aboutLead }}</span>
+      </h2>
+
+      @for (para of site.aboutBody; track para; let i = $index) {
+        <p class="studio__para" reveal [revealDelay]="120 + i * 80">{{ para }}</p>
+      }
+
+      <ul class="facts">
+        @for (fact of site.facts; track fact.label; let i = $index) {
+          <li class="fact" reveal [revealDelay]="i * 90">
+            <span class="fact__value">
+              <app-count-up [value]="fact.value" [suffix]="fact.suffix" />
+            </span>
+            <span class="fact__label mono">{{ fact.label }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== Zitat ============================= -->
+<section class="quote" aria-label="Haltung">
+  <div class="shell">
+    <p class="quote__mark serif accent" aria-hidden="true">✳</p>
+    <blockquote class="quote__text serif" reveal>{{ site.quote }}</blockquote>
+    <p class="quote__by mono" reveal revealDelay="150">{{ site.name }}</p>
+  </div>
+</section>
+
+<!-- ============================== Prozess ============================ -->
+<section class="section process" id="prozess" aria-labelledby="process-title">
+  <div class="shell process__grid">
+    <div class="process__head">
+      <p class="eyebrow" reveal>Prozess</p>
+      <h2 class="display--sm" id="process-title" reveal="mask">
+        <span>Wie ein<br />Projekt<br /><span class="serif italic">läuft</span></span>
+      </h2>
+      <p class="process__note mono" reveal revealDelay="200">
+        Vier Phasen, acht bis zehn Wochen<br />für ein mittleres Produkt
+      </p>
+    </div>
+
+    <ol class="process__list">
+      @for (step of steps; track step.index; let i = $index) {
+        <li class="step" reveal [revealDelay]="i * 100">
+          <span class="step__index display--sm">{{ step.index }}</span>
+          <div class="step__text">
+            <h3 class="step__title">{{ step.title }}</h3>
+            <p class="step__body">{{ step.body }}</p>
+          </div>
+          <span class="step__duration mono">{{ step.duration }}</span>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- ============================== Kontakt ============================ -->
+<section class="section contact" id="kontakt" aria-labelledby="contact-title">
+  <div class="shell">
+    <p class="eyebrow" reveal>Kontakt</p>
+
+    <h2 class="contact__title display" id="contact-title">
+      <span class="hero__line" reveal="mask"><span>Lass uns</span></span>
+      <span class="hero__line" reveal="mask" revealDelay="140">
+        <span>etwas <span class="serif italic accent">bauen</span></span>
+      </span>
+    </h2>
+
+    <div class="contact__row">
+      <a
+        class="contact__mail"
+        [href]="'mailto:' + site.email"
+        [magnetic]="12"
+        data-cursor="Schreiben"
+      >
+        {{ site.email }}
+      </a>
+
+      <button type="button" class="contact__copy mono" (click)="copyMail()">
+        {{ copied() ? 'Kopiert ✓' : 'Adresse kopieren' }}
+      </button>
+    </div>
+
+    <dl class="contact__meta">
+      <div reveal>
+        <dt class="mono">Verfügbarkeit</dt>
+        <dd>{{ site.availability }}</dd>
+      </div>
+      <div reveal revealDelay="90">
+        <dt class="mono">Standort</dt>
+        <dd>{{ site.location }} · remote-freundlich</dd>
+      </div>
+      <div reveal revealDelay="180">
+        <dt class="mono">Am besten für</dt>
+        <dd>Produkt-Frontends, Design-Systeme, Relaunches</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<app-marquee [items]="site.ticker" [reverse]="true" [speed]="52" />
+
+<!-- ============================== Formales =========================== -->
+<section class="section legal" id="formales" aria-labelledby="legal-title">
+  <div class="shell">
+    <div class="head head--split">
+      <div>
+        <p class="eyebrow" reveal>Formales</p>
+        <h2 class="head__title display--sm" id="legal-title" reveal="mask">
+          <span>Impressum &amp;<br /><span class="serif italic">Datenschutz</span></span>
+        </h2>
+      </div>
+      <p class="lead head__note" reveal revealDelay="150">
+        Keine Cookies, kein Tracking, keine externen Dienste. Was dennoch gesagt werden muss, steht
+        hier — aufklappbar, damit es die Seite nicht zumauert.
+      </p>
+    </div>
+
+    <div class="legal__list">
+      @for (section of legal; track section.id; let i = $index) {
+        <details
+          class="legal__item"
+          [id]="section.id"
+          [open]="isOpen(section.id)"
+          reveal
+          [revealDelay]="i * 90"
+        >
+          <summary class="legal__summary">
+            <span class="legal__label">{{ section.label }}</span>
+            <span class="legal__plus" aria-hidden="true"></span>
+          </summary>
+
+          <div class="legal__body">
+            @for (block of section.blocks; track block.heading) {
+              <div class="legal__block">
+                <h3 class="legal__heading mono">{{ block.heading }}</h3>
+                @for (para of block.body; track para) {
+                  <p class="legal__text">{{ para }}</p>
+                }
+              </div>
+            }
+          </div>
+        </details>
+      }
+    </div>
+  </div>
+</section>

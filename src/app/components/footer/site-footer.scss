@@ -1,0 +1,82 @@
+:host {
+  position: relative;
+  z-index: 2;
+  display: block;
+  padding-bottom: 1.5rem;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+@media (max-width: 780px) {
+  .cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.col {
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+}
+
+.col ul {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.col--brand {
+  gap: 1.2rem;
+}
+
+.glyph {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 0.9;
+}
+
+.claim {
+  color: var(--fg-soft);
+  font-size: var(--step--1);
+  line-height: 1.6;
+}
+
+.top {
+  justify-self: start;
+  margin-top: 0.6rem;
+  color: var(--fg-soft);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.top:hover {
+  color: var(--accent);
+}
+
+.wordmark {
+  --reveal-y: 3rem;
+  margin-block: clamp(1rem, 3vw, 2rem) clamp(1.5rem, 4vw, 2.5rem);
+  font-size: clamp(3rem, 15.5vw, 17rem);
+  line-height: 0.8;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line);
+  transition: -webkit-text-stroke-color var(--dur) var(--ease-out);
+}
+
+:host(:hover) .wordmark {
+  -webkit-text-stroke-color: color-mix(in oklab, var(--accent) 60%, transparent);
+}
+
+.baseline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  color: var(--fg-faint);
+  font-size: 0.62rem;
+}

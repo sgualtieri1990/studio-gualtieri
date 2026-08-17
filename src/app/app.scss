@@ -1,0 +1,11 @@
+:host {
+  display: block;
+  position: relative;
+  isolation: isolate;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+  display: block;
+}

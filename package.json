@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "pack:webspace": "ng build && rm -f webspace.zip && cd dist/studio-gualtieri/browser && zip -r ../../../webspace.zip .",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

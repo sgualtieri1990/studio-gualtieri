@@ -135,8 +135,33 @@
 
 .pitch {
   display: grid;
-  gap: 0.75rem;
+  gap: 1rem;
   max-width: 42rem;
+  /* Der Hero-Button springt hierher; die fixe Leiste darf nichts verdecken. */
+  scroll-margin-top: calc(var(--header-h) + 2rem);
+}
+
+/* Name und Mail teilen sich eine Zeile, der Link bekommt die ganze Breite. */
+.pitch__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.pitch__field {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.pitch__field--wide {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 560px) {
+  .pitch__fields {
+    grid-template-columns: 1fr;
+  }
 }
 
 .pitch__label {
@@ -144,15 +169,39 @@
   font-size: 0.65rem;
 }
 
-.pitch__row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+/* Nur für Bots sichtbar — nicht display:none, damit sie es auch finden. */
+.pitch__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.pitch__send {
+  justify-self: start;
+}
+
+.pitch__send[disabled] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.pitch__status {
+  min-height: 1.4em;
+  font-size: 0.66rem;
+  line-height: 1.6;
+  text-transform: none;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.pitch__status--error {
+  color: color-mix(in oklab, var(--oxblood) 35%, var(--fg));
 }
 
 .pitch__input {
-  flex: 1 1 16rem;
-  min-width: 0;
+  width: 100%;
   padding: 0.95em 1.2em;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -310,7 +359,9 @@
   inset: 50% 0 auto;
   height: 1px;
   background: var(--fg-soft);
-  transition: transform 0.5s var(--ease-in-out), background-color var(--dur-fast) var(--ease-out);
+  transition:
+    transform 0.5s var(--ease-in-out),
+    background-color var(--dur-fast) var(--ease-out);
 }
 
 .legal__plus::after {

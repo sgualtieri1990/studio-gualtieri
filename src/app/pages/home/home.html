@@ -14,11 +14,12 @@
       <div class="hero__actions" reveal revealDelay="380">
         <a
           class="btn btn--solid"
-          [href]="'mailto:' + site.email"
+          href="#formular"
+          (click)="toForm($event)"
           [magnetic]="8"
-          data-cursor="Mail"
+          data-cursor="Link"
         >
-          Schreiben
+          {{ site.formJumpLabel }}
         </a>
         <a class="btn" routerLink="/" fragment="prototyp" data-cursor="Ansehen">
           {{ site.flowLabel }}
@@ -59,25 +60,91 @@
       <app-question-roll [lead]="site.questionLead" [tails]="site.questionTails" />
     </h2>
 
-    <form class="pitch" reveal revealDelay="200" (submit)="$event.preventDefault(); submit()">
-      <label class="pitch__label mono" for="site-url">{{ site.formLabel }}</label>
-      <div class="pitch__row">
-        <input
-          id="site-url"
-          class="pitch__input"
-          type="url"
-          name="url"
-          required
-          autocomplete="url"
-          inputmode="url"
-          [placeholder]="site.formPlaceholder"
-          [ngModel]="url()"
-          (ngModelChange)="url.set($event)"
-        />
-        <button class="btn btn--solid" type="submit" [magnetic]="8" data-cursor="Senden">
-          {{ site.formCta }}
-        </button>
+    <form id="formular" class="pitch" reveal revealDelay="200" (ngSubmit)="submit()">
+      <div class="pitch__fields">
+        <p class="pitch__field">
+          <label class="pitch__label mono" for="lead-name">{{ site.formNameLabel }}</label>
+          <input
+            id="lead-name"
+            class="pitch__input"
+            type="text"
+            name="name"
+            required
+            autocomplete="name"
+            [placeholder]="site.formNamePlaceholder"
+            [ngModel]="name()"
+            (ngModelChange)="name.set($event)"
+          />
+        </p>
+
+        <p class="pitch__field">
+          <label class="pitch__label mono" for="lead-mail">{{ site.formMailLabel }}</label>
+          <input
+            id="lead-mail"
+            class="pitch__input"
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            [placeholder]="site.formMailPlaceholder"
+            [ngModel]="email()"
+            (ngModelChange)="email.set($event)"
+          />
+        </p>
+
+        <p class="pitch__field pitch__field--wide">
+          <label class="pitch__label mono" for="site-url">{{ site.formLabel }}</label>
+          <input
+            #urlField
+            id="site-url"
+            class="pitch__input"
+            type="text"
+            name="url"
+            required
+            autocomplete="url"
+            inputmode="url"
+            [placeholder]="site.formPlaceholder"
+            [ngModel]="url()"
+            (ngModelChange)="url.set($event)"
+          />
+        </p>
       </div>
+
+      <!-- Unsichtbar für Menschen, unwiderstehlich für Bots. -->
+      <input
+        class="pitch__trap"
+        type="text"
+        name="company"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+        [ngModel]="trap()"
+        (ngModelChange)="trap.set($event)"
+      />
+
+      <button
+        class="btn btn--solid pitch__send"
+        type="submit"
+        [disabled]="sending()"
+        [magnetic]="8"
+        data-cursor="Senden"
+      >
+        {{ sending() ? site.formSending : site.formCta }}
+      </button>
+
+      <p class="pitch__status mono" role="status" aria-live="polite">
+        @switch (state()) {
+          @case ('sent') {
+            {{ site.formSent }}
+          }
+          @case ('error') {
+            <span class="pitch__status--error">
+              Das hat nicht geklappt. Schreib mir bitte direkt an
+              <a class="link link--static" [href]="'mailto:' + site.email">{{ site.email }}</a>
+            </span>
+          }
+        }
+      </p>
     </form>
 
     <p class="pitch-block__note" reveal revealDelay="320">{{ site.formNote }}</p>

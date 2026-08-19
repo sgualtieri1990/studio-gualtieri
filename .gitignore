@@ -2,6 +2,7 @@
 
 # Compiled output
 /dist
+/webspace.zip
 /tmp
 /out-tsc
 /bazel-out

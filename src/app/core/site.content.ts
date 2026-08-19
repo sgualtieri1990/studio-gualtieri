@@ -85,11 +85,19 @@ export const site = {
    */
   questionLead: 'Deine Seite',
   questionTails: ['ist hässlich?', 'ist alt?', 'wie alle anderen?'],
+  formNameLabel: 'Dein Name',
+  formNamePlaceholder: 'Vor- und Nachname',
+  formMailLabel: 'Deine E-Mail',
+  formMailPlaceholder: 'name@betrieb.de',
   formLabel: 'Link zu deiner Seite',
-  formPlaceholder: 'https://deine-seite.de',
+  formPlaceholder: 'deine-seite.de',
   formCta: 'Schick sie rüber',
+  formSending: 'Wird gesendet …',
+  formSent: 'Angekommen. Ich sehe mir deine Seite an und melde mich per Mail.',
   formNote:
     'Ein Link von dir, ein Prototyp von mir. Kostenlos, echt und klickbar — die schönste Version deiner Seite.',
+  /** Beschriftung des Hero-Buttons, der zum Formular springt. */
+  formJumpLabel: 'Link schicken',
   /** Wird durchgestrichen — was es bei mir nicht gibt. */
   rejects: ['Template', 'Baukasten', 'Copy & Paste', 'Schon gesehen', 'Von der Stange'],
   flowLabel: 'So funktioniert’s',
@@ -205,9 +213,10 @@ export const legalSections: LegalSection[] = [
         ],
       },
       {
-        heading: 'Kontaktaufnahme',
+        heading: 'Kontaktaufnahme und Formular',
         body: [
-          'Schreibst du mir eine Mail (oder schickst einen Link über das Formular), verarbeite ich deine Angaben nur zur Bearbeitung der Anfrage — Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO.',
+          'Über das Formular übermittelst du deinen Namen, deine E-Mail-Adresse und den Link zu deiner Seite. Die Angaben werden vom Server dieser Seite per E-Mail an mich weitergeleitet und ausschließlich zur Bearbeitung deiner Anfrage genutzt — Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO. Eine Datenbank gibt es nicht; die Angaben liegen nur in meinem Postfach und werden gelöscht, sobald der Kontakt erledigt ist.',
+          'Das Gleiche gilt, wenn du mir direkt eine Mail schreibst.',
         ],
       },
       {

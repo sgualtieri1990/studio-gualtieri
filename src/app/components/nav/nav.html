@@ -1,26 +1,13 @@
 <div class="bar">
   <a class="mark" routerLink="/" data-cursor="Start" aria-label="Zur Startseite">
     <span class="mark__glyph">{{ site.monogram }}</span>
-    <span class="mark__name mono">{{ site.name }}</span>
+    <span class="mark__name mono">Lab</span>
   </a>
 
-  <p class="status mono">
-    <span class="status__dot" aria-hidden="true"></span>
-    {{ site.availability }}
-  </p>
-
   <div class="tools">
-    <span class="clock mono" aria-label="Ortszeit Frankfurt am Main">{{ clock() }} — FRA</span>
-
-    <button
-      type="button"
-      class="tool"
-      (click)="theme.toggle()"
-      [attr.aria-label]="theme.current() === 'ink' ? 'Zu hellem Modus wechseln' : 'Zu dunklem Modus wechseln'"
-    >
-      <span class="tool__swatch" aria-hidden="true"></span>
-      <span class="mono">{{ theme.current() === 'ink' ? 'Papier' : 'Tinte' }}</span>
-    </button>
+    <a class="tool tool--mail mono" [href]="'mailto:' + site.email" data-cursor="Mail">
+      Schreiben
+    </a>
 
     <button
       type="button"
@@ -60,18 +47,6 @@
     <div class="sheet__block">
       <p class="eyebrow">Direkt</p>
       <a class="link link--static sheet__mail" [href]="'mailto:' + site.email">{{ site.email }}</a>
-      <p class="mono sheet__meta">{{ site.location }} · {{ clock() }} Uhr</p>
-    </div>
-
-    <div class="sheet__block">
-      <p class="eyebrow">Anderswo</p>
-      <ul class="sheet__socials">
-        @for (social of site.socials; track social.label) {
-          <li>
-            <a class="link" [href]="social.url" target="_blank" rel="noopener">{{ social.label }}</a>
-          </li>
-        }
-      </ul>
     </div>
   </div>
 </div>

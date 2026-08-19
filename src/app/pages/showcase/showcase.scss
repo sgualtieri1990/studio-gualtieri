@@ -1,0 +1,141 @@
+:host {
+  position: relative;
+  z-index: 2;
+  display: block;
+}
+
+.show__intro {
+  padding-top: calc(var(--header-h) + 8vh);
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+  display: grid;
+  gap: 1.2rem;
+  max-width: 48rem;
+}
+
+.show__title {
+  text-transform: none;
+  letter-spacing: -0.04em;
+}
+
+.show__hook {
+  font-size: clamp(1.35rem, 3.5vw, 2.2rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  max-width: 24ch;
+  color: var(--fg);
+}
+
+/* ============================== Vergleich ============================= */
+
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding-bottom: clamp(3rem, 8vh, 5rem);
+}
+
+.panel {
+  display: grid;
+  gap: 0.85rem;
+  align-content: start;
+  color: inherit;
+}
+
+.panel__label {
+  color: var(--fg-faint);
+  font-size: 0.62rem;
+}
+
+.panel__frame {
+  display: block;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--bg-raised);
+}
+
+.panel__frame--muted {
+  background:
+    repeating-linear-gradient(
+      -12deg,
+      transparent,
+      transparent 11px,
+      color-mix(in oklab, var(--line) 55%, transparent) 11px,
+      color-mix(in oklab, var(--line) 55%, transparent) 12px
+    ),
+    var(--bg-raised);
+}
+
+.panel__url {
+  position: absolute;
+  inset: auto 1rem 1rem;
+  z-index: 1;
+  color: var(--fg-soft);
+  font-size: 0.62rem;
+  word-break: break-all;
+}
+
+.panel__ghost {
+  position: absolute;
+  inset: 18% 14% 28%;
+  border: 1px solid color-mix(in oklab, var(--fg-faint) 45%, transparent);
+  opacity: 0.55;
+}
+
+.panel__art {
+  width: 100%;
+  height: 100%;
+}
+
+.panel__cta {
+  color: var(--fg-soft);
+  font-size: 0.62rem;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.panel__cta--soft {
+  color: var(--fg-faint);
+}
+
+.panel:hover .panel__cta {
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .compare {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================================ Angebot ============================== */
+
+.offer {
+  display: grid;
+  gap: 1.2rem;
+  padding-block: clamp(2.5rem, 7vh, 5rem);
+  border-top: 1px solid var(--line);
+  max-width: 40rem;
+}
+
+.offer__text {
+  max-width: 36ch;
+  color: var(--fg-soft);
+  font-size: var(--step-0);
+  line-height: 1.55;
+}
+
+.offer .btn {
+  justify-self: start;
+  margin-top: 0.5rem;
+}
+
+.missing {
+  padding-top: calc(var(--header-h) + 14vh);
+  display: grid;
+  gap: 1.4rem;
+}
+
+.missing .btn {
+  justify-self: start;
+}

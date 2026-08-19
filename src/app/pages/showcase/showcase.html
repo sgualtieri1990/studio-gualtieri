@@ -1,0 +1,77 @@
+@let item = this.item();
+
+@if (item) {
+  <article class="show">
+    <header class="show__intro shell">
+      <p class="eyebrow" reveal>{{ item.city }} · persönlich für dich</p>
+      <h1 class="show__title display--sm" reveal="mask">
+        <span>{{ item.business }}</span>
+      </h1>
+      <p class="show__hook serif" reveal revealDelay="180">{{ item.hook }}</p>
+    </header>
+
+    <section class="compare shell" aria-label="Vorher und Prototyp">
+      <a
+        class="panel panel--before"
+        [href]="item.currentUrl"
+        target="_blank"
+        rel="noopener"
+        reveal
+        data-cursor="Aktuell"
+      >
+        <span class="panel__label mono">So ist es jetzt</span>
+        <span class="panel__frame panel__frame--muted">
+          <span class="panel__url mono">{{ hostLabel(item.currentUrl) }}</span>
+          <span class="panel__ghost" aria-hidden="true"></span>
+        </span>
+        <span class="panel__cta mono">Aktuelle Seite öffnen →</span>
+      </a>
+
+      <div class="panel panel--after" reveal revealDelay="120">
+        <span class="panel__label mono">So könnte es sein</span>
+        @if (item.prototypeUrl) {
+          <a
+            class="panel__frame"
+            [href]="item.prototypeUrl"
+            target="_blank"
+            rel="noopener"
+            data-cursor="Prototyp"
+          >
+            <app-project-art class="panel__art" [seed]="item.seed" [palette]="item.palette" />
+          </a>
+          <a class="panel__cta mono" [href]="item.prototypeUrl" target="_blank" rel="noopener">
+            Prototyp öffnen →
+          </a>
+        } @else {
+          <div class="panel__frame">
+            <app-project-art class="panel__art" [seed]="item.seed" [palette]="item.palette" />
+          </div>
+          <span class="panel__cta mono panel__cta--soft">Prototyp-Vorschau</span>
+        }
+      </div>
+    </section>
+
+    <section class="offer shell" aria-labelledby="offer-title">
+      <h2 class="offer__title display--sm" id="offer-title" reveal="mask">
+        <span>Gefällt’s?</span>
+      </h2>
+      <p class="offer__text" reveal revealDelay="120">{{ item.offer }}</p>
+      <a
+        class="btn btn--solid"
+        [href]="offerMailto()"
+        [magnetic]="9"
+        data-cursor="Angebot"
+        reveal
+        revealDelay="200"
+      >
+        Angebot anfordern
+      </a>
+    </section>
+  </article>
+} @else {
+  <section class="section missing shell">
+    <p class="eyebrow">Unbekannt</p>
+    <h1 class="display--sm">Diesen Showcase gibt’s nicht.</h1>
+    <a class="btn" routerLink="/">Zur Startseite</a>
+  </section>
+}

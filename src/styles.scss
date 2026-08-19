@@ -4,29 +4,31 @@
    ========================================================================= */
 
 :root {
-  /* Palette */
-  --ink: #0a0a0b;
-  --ink-raised: #121216;
-  --ink-line: #26262c;
-  --paper: #f2efe6;
-  --paper-raised: #e7e3d6;
-  --paper-line: #d3cec0;
+  /* Palette — abgenommen vom Portrait: schwarzes Panel, Oxblood-Leder, Lampe */
+  --ink: #000000;
+  --ink-raised: #100e0d;
+  --ink-line: #2b2622;
 
+  /* Warmes Lampenlicht als Leitfarbe */
+  --amber: #e8a94e;
+  --brass: #c99450;
+  --oxblood: #6d2327;
+
+  /* Nur für die wechselnden Showcase-Grafiken unter /fuer/:slug */
   --citron: #e5ff4f;
   --cobalt: #4a5cff;
   --blush: #ff6f5e;
 
-  /* Semantische Rollen — werden pro Theme überschrieben */
+  /* Semantische Rollen */
   --bg: var(--ink);
   --bg-raised: var(--ink-raised);
-  --fg: #f4f2ec;
-  --fg-soft: #a7a5a0;
-  --fg-faint: #6b6a67;
+  --fg: #f0eae0;
+  --fg-strong: #fdfaf4;
+  --fg-soft: #b0a69a;
+  --fg-faint: #78706a;
   --line: var(--ink-line);
-  --accent: var(--citron);
-  --accent-fg: #0a0a0b;
-  --canvas-mix: screen;
-  --canvas-opacity: 0.55;
+  --accent: var(--amber);
+  --accent-fg: #16100a;
 
   /* Typografie */
   --font-sans: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
@@ -57,20 +59,6 @@
 
   --header-h: 4.5rem;
   color-scheme: dark;
-}
-
-:root[data-theme='paper'] {
-  --bg: var(--paper);
-  --bg-raised: var(--paper-raised);
-  --fg: #17171a;
-  --fg-soft: #55534d;
-  --fg-faint: #8d8a81;
-  --line: var(--paper-line);
-  --accent: #2b2bd8;
-  --accent-fg: #f2efe6;
-  --canvas-mix: multiply;
-  --canvas-opacity: 0.4;
-  color-scheme: light;
 }
 
 /* ------------------------------- Reset --------------------------------- */
@@ -198,8 +186,13 @@ p {
   text-transform: uppercase;
 }
 
+/**
+ * Block-Ebene mit eigener Zeile: sonst teilt sich die Zeile mit einer
+ * maskierten Schlagzeile daneben und rutscht optisch unter sie.
+ */
 .eyebrow {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
   align-items: center;
   gap: 0.6em;
   font-family: var(--font-mono);
@@ -416,49 +409,6 @@ p {
   opacity: 1;
 }
 
-/* ------------------------------ Grain ---------------------------------- */
-
-.grain {
-  position: fixed;
-  inset: -50%;
-  z-index: 90;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain-shift 0.7s steps(2) infinite;
-  mix-blend-mode: overlay;
-}
-
-@keyframes grain-shift {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(-2%, 1.5%, 0);
-  }
-  100% {
-    transform: translate3d(1.5%, -1%, 0);
-  }
-}
-
-/* Feines Raster als Papierstruktur über dem ganzen Dokument */
-.mesh {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.35;
-  background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--line) 70%, transparent) 1px, transparent 1px);
-  background-size: 25vw 100%;
-}
-
-@media (max-width: 700px) {
-  .mesh {
-    background-size: 50vw 100%;
-  }
-}
-
 /* --------------------------- Reduced Motion ---------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -478,9 +428,5 @@ p {
   [data-reveal-mask] > * {
     opacity: 1 !important;
     transform: none !important;
-  }
-
-  .grain {
-    animation: none;
   }
 }

@@ -29,6 +29,17 @@ export class RevealObserver {
       handler();
       return;
     }
+
+    /**
+     * Was beim Aufschlag schon im Bild steht, gibt es nichts zu enthüllen —
+     * sonst bliebe der untere Rand der ersten Ansicht unsichtbar, weil ihn der
+     * negative `rootMargin` des Beobachters absichtlich ausspart.
+     */
+    if (element.getBoundingClientRect().top < window.innerHeight) {
+      handler();
+      return;
+    }
+
     this.handlers.set(element, handler);
     this.observer.observe(element);
   }

@@ -42,16 +42,20 @@
   justify-self: start;
 }
 
+/* Gleiche Schrift und Sperrung wie der Namenszug im Hero — ein Zeichen, ein Ton. */
 .mark__glyph {
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: 0.14em;
 }
 
 .mark__glyph::after {
   content: '.';
   color: var(--accent);
+  /* Die Sperrung schiebt den Punkt sonst zu weit vom Zeichen weg. */
+  margin-left: -0.12em;
 }
 
 .mark__name {

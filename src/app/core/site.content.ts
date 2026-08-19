@@ -36,24 +36,26 @@ export interface LegalSection {
   blocks: { heading: string; body: string[] }[];
 }
 
+/** Steht vor `site`, damit die Adresse nur an einer Stelle gepflegt wird. */
+const email = 'email@stefano-gualtieri.info';
+
 export const site = {
   /** Marke im UI — kurz, laut, merkbar. */
   brand: 'SG Lab',
   /** Juristischer Name für Impressum & Copyright. */
   name: 'Stefano Gualtieri',
   monogram: 'SG',
-  role: 'Art Designer — Web & Software',
+  role: 'Art Designer für Web & Software',
   location: 'Vohwinkel',
   region: 'Bergisches Land',
   origin: 'Aus Vohwinkel — der schönsten Ecke des Bergischen Lands.',
-  address: ['Musterstraße 1', '42329 Wuppertal', 'Deutschland'],
+  address: ['Ohligser Str. 22', '42329 Wuppertal', 'Deutschland'],
   timezone: 'Europe/Berlin',
-  email: 'hallo@stefanogualtieri.de',
-  phone: '+49 151 000 000 00',
+  email,
   since: 2019,
-  /** Steht groß im Hero, direkt unter dem Namen. */
+  /** Der Absatz im Hero, direkt unter dem Namenszug. */
   intro:
-    'Ich gestalte Oberflächen, die man nicht vergisst — Haltung, Typografie und Licht. Vom ersten Strich bis zum letzten Pixel im Code.',
+    'Ich gestalte Oberflächen, die man nicht vergisst — vom ersten Strich bis zum letzten Pixel im Code. Deine Seite gibt es danach genau einmal auf der Welt.',
   disciplinesLabel: 'Was ich mache',
   disciplines: [
     {
@@ -77,9 +79,12 @@ export const site = {
       body: 'Ich bleibe bis zum Ende dabei. Was ich zeichne, baue ich auch: Angular, TypeScript, CSS. Kein Übersetzungsverlust.',
     },
   ] satisfies Discipline[],
-  /** Bleibt stehen, während die Schlusswörter durchrollen. */
+  /**
+   * Bleibt stehen, während die Schlusswörter durchrollen.
+   * Gesetzt wie die übrigen Abschnittstitel: erste Zeile sans, zweite kursiv.
+   */
   questionLead: 'Deine Seite',
-  questionTails: ['IST HÄSSLICH?', 'IST ALT?', 'WIE ALLE ANDEREN?'],
+  questionTails: ['ist hässlich?', 'ist alt?', 'wie alle anderen?'],
   formLabel: 'Link zu deiner Seite',
   formPlaceholder: 'https://deine-seite.de',
   formCta: 'Schick sie rüber',
@@ -87,7 +92,6 @@ export const site = {
     'Ein Link von dir, ein Prototyp von mir. Kostenlos, echt und klickbar — die schönste Version deiner Seite.',
   /** Wird durchgestrichen — was es bei mir nicht gibt. */
   rejects: ['Template', 'Baukasten', 'Copy & Paste', 'Schon gesehen', 'Von der Stange'],
-  value: 'Deine Seite gibt es danach genau einmal auf der Welt.',
   flowLabel: 'So funktioniert’s',
   steps: [
     {
@@ -103,7 +107,7 @@ export const site = {
   ] satisfies PitchStep[],
   socials: [
     { label: 'GitHub', url: 'https://github.com/sgualtieri1990' },
-    { label: 'Mail', url: 'mailto:hallo@stefanogualtieri.de' },
+    { label: 'Mail', url: `mailto:${email}` },
   ],
 } as const;
 
@@ -133,7 +137,10 @@ export const showcases: Showcase[] = [
 
 /**
  * Impressum und Datenschutz als Abschnitte im One-Pager.
- * Anschrift und Telefon vor dem Livegang ersetzen.
+ * Name, Anschrift und Mail sind echt. Keine Telefonnummer — Kontakt nur per Mail.
+ * Bewusst nicht hier: die Steuer-Identifikationsnummer. § 5 DDG verlangt nur
+ * eine Umsatzsteuer- oder Wirtschafts-Identifikationsnummer, und die gibt es
+ * beim Kleinunternehmer nicht.
  */
 export const legalSections: LegalSection[] = [
   {
@@ -146,11 +153,17 @@ export const legalSections: LegalSection[] = [
       },
       {
         heading: 'Kontakt',
-        body: [`E-Mail: ${site.email}`, `Telefon: ${site.phone}`],
+        body: [`E-Mail: ${site.email}`],
       },
       {
         heading: 'Verantwortlich für den Inhalt',
         body: [`${site.name}, Anschrift wie oben`],
+      },
+      {
+        heading: 'Umsatzsteuer',
+        body: [
+          'Als Kleinunternehmer im Sinne des § 19 Abs. 1 UStG wird keine Umsatzsteuer berechnet und in Rechnungen nicht ausgewiesen.',
+        ],
       },
       {
         heading: 'Haftung für Inhalte und Links',
@@ -161,9 +174,7 @@ export const legalSections: LegalSection[] = [
       },
       {
         heading: 'Urheberrecht',
-        body: [
-          'Gestaltung, Texte und Code dieser Seite sind urheberrechtlich geschützt.',
-        ],
+        body: ['Gestaltung, Texte und Code dieser Seite sind urheberrechtlich geschützt.'],
       },
     ],
   },
@@ -178,7 +189,13 @@ export const legalSections: LegalSection[] = [
       {
         heading: 'Kein Tracking, keine Cookies',
         body: [
-          'Diese Seite setzt keine Cookies, bindet keine Analyse-Dienste ein und erstellt keine Nutzerprofile. Gespeichert wird nur die gewählte Farbstellung (hell oder dunkel).',
+          'Diese Seite setzt keine Cookies, bindet keine Analyse-Dienste ein und erstellt keine Nutzerprofile. Es wird nichts in deinem Browser gespeichert.',
+        ],
+      },
+      {
+        heading: 'Schriften',
+        body: [
+          'Die Schriften dieser Seite werden beim Aufruf von Google Fonts (Google Ireland Limited, Dublin) geladen. Dabei wird die IP-Adresse deines Geräts an Google übertragen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO — die einheitliche Darstellung der Seite.',
         ],
       },
       {

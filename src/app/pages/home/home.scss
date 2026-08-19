@@ -28,17 +28,29 @@
   padding-bottom: clamp(3rem, 10vh, 6.5rem);
 }
 
+/**
+ * Der Block hängt am linken Rand des Rasters, nicht mittig darin — sonst
+ * rückt der Namenszug je Fensterbreite anders ein. Die Zeilenlänge begrenzen
+ * die einzelnen Zeilen selbst, damit der Name nie umbricht.
+ */
 .hero__inner {
   display: grid;
   gap: clamp(0.9rem, 2vw, 1.4rem);
-  max-width: 44rem;
+  max-width: 62rem;
 }
 
+/**
+ * Kein Riesen-Schriftzug, sondern ein gesetzter Namenszug: Didone in
+ * Versalien, weit gesperrt. Das Bild trägt die Wirkung, der Name die Haltung.
+ */
 .hero__name {
   margin: 0;
-  font-size: clamp(2.6rem, 1rem + 7.5vw, 7.5rem);
-  line-height: 0.92;
-  letter-spacing: -0.025em;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 0.7rem + 2.2vw, 2.85rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.155em;
+  text-transform: uppercase;
   color: var(--fg-strong);
 }
 
@@ -48,8 +60,9 @@
   letter-spacing: 0.22em;
 }
 
+/* Bleibt schmaler als der Namenszug darüber, damit die Staffelung stimmt. */
 .hero__lead {
-  max-width: 34ch;
+  max-width: 46ch;
   font-size: clamp(1rem, 1.5vw, 1.25rem);
   line-height: 1.5;
   color: var(--fg-soft);
@@ -203,14 +216,6 @@
 
 .reject[data-reveal='in'] .reject__word::after {
   transform: scaleX(1);
-}
-
-.value__line {
-  margin-top: clamp(2rem, 5vw, 3rem);
-  max-width: 26ch;
-  font-size: clamp(1.5rem, 4vw, 2.8rem);
-  line-height: 1.12;
-  letter-spacing: -0.03em;
 }
 
 @media (prefers-reduced-motion: reduce) {

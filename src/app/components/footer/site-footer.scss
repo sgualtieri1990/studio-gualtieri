@@ -33,9 +33,13 @@
   gap: 1.2rem;
 }
 
+/* Wie der Namenszug im Hero: Didone, leicht gesperrt. */
 .glyph {
-  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5.4vw, 3.6rem);
+  font-weight: 500;
   line-height: 0.9;
+  letter-spacing: 0.04em;
 }
 
 .claim {
@@ -55,11 +59,19 @@
   color: var(--accent);
 }
 
+/**
+ * Dieselbe Schrift wie das kleine Zeichen darüber. Versalien in einer Didone
+ * brauchen Sperrung statt Verengung, deshalb hier eigene Laufweite und ein
+ * kleinerer Grad als bei der Sans — sonst läuft der Schriftzug aus dem Raster.
+ */
 .wordmark {
   --reveal-y: 3rem;
   margin-block: clamp(1rem, 3vw, 2rem) clamp(1.5rem, 4vw, 2.5rem);
-  font-size: clamp(3rem, 15.5vw, 17rem);
-  line-height: 0.8;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 13vw, 14rem);
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: 0.06em;
   white-space: nowrap;
   color: transparent;
   -webkit-text-stroke: 1px var(--line);

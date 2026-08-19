@@ -3,7 +3,7 @@
 
   <div class="cols">
     <div class="col col--brand">
-      <p class="glyph serif">{{ site.brand }}<span class="accent">.</span></p>
+      <p class="glyph">{{ site.brand }}<span class="accent">.</span></p>
       <p class="claim">{{ site.role }}<br />{{ site.location }}</p>
     </div>
 
@@ -11,7 +11,9 @@
       <p class="eyebrow">Seite</p>
       <ul>
         @for (link of links; track link.fragment) {
-          <li><a class="link" routerLink="/" [fragment]="link.fragment">{{ link.label }}</a></li>
+          <li>
+            <a class="link" routerLink="/" [fragment]="link.fragment">{{ link.label }}</a>
+          </li>
         }
       </ul>
     </nav>
@@ -21,7 +23,9 @@
       <ul>
         @for (social of site.socials; track social.label) {
           <li>
-            <a class="link" [href]="social.url" target="_blank" rel="noopener">{{ social.label }}</a>
+            <a class="link" [href]="social.url" target="_blank" rel="noopener">{{
+              social.label
+            }}</a>
           </li>
         }
       </ul>

@@ -27,7 +27,9 @@ const ROLL_MS = 900;
     <span class="viewport" [class.viewport--snap]="snap()" [style.--i]="index()" aria-hidden="true">
       <span class="stack">
         @for (tail of loop(); track $index) {
-          <span class="row"><span class="tail accent">{{ tail }}</span></span>
+          <span class="row"
+            ><span class="tail accent">{{ tail }}</span></span
+          >
         }
       </span>
     </span>
@@ -35,13 +37,15 @@ const ROLL_MS = 900;
     <span class="sr">{{ lead() }} {{ tails().join(' ' + lead() + ' ') }}</span>
   `,
   styles: `
-    /* Basisgröße = Schlagzeile. Die rollende Frage skaliert relativ darunter. */
+    /**
+     * Gesetzt wie die übrigen Abschnittstitel (.display--sm): erste Zeile sans,
+     * zweite kursiv in gleicher Größe. Nur dass die zweite hier durchrollt.
+     */
     :host {
-      --row: 0.66em;
+      --row: 1.2em;
       display: grid;
-      gap: 0.14em;
-      font-size: clamp(2.1rem, 7.4vw, 5.4rem);
-      line-height: 1;
+      font-size: var(--display-sm);
+      line-height: 0.86;
     }
 
     .sr {
@@ -55,17 +59,22 @@ const ROLL_MS = 900;
     .lead {
       display: block;
       white-space: nowrap;
-      font-weight: 700;
+      font-weight: 500;
       font-size: 1em;
-      line-height: 0.92;
-      letter-spacing: -0.05em;
-      text-transform: uppercase;
+      line-height: 0.86;
+      letter-spacing: -0.035em;
       color: var(--fg-strong);
     }
 
+    /**
+     * Das Fenster ist höher als die Zeile, sonst würden Umlaute und Unterlängen
+     * im Ruhezustand beschnitten. Der negative Rand holt den Zeilenabstand
+     * wieder auf das Maß der zweizeiligen Titel zurück.
+     */
     .viewport {
       display: block;
       height: var(--row);
+      margin-top: -0.17em;
       overflow: hidden;
       /* Seitlich Luft lassen, damit nichts an den Kanten abgeschnitten wird. */
       clip-path: inset(0 -8% 0 -4%);
@@ -82,7 +91,6 @@ const ROLL_MS = 900;
       transition: none;
     }
 
-    /* Zeilenhöhe hängt an der Schlagzeile, die Frage darf frei skalieren. */
     .row {
       display: flex;
       flex: none;
@@ -90,12 +98,15 @@ const ROLL_MS = 900;
       height: var(--row);
     }
 
+    /* Kursive Serif wie die zweite Zeile aller anderen Abschnittstitel. */
     .tail {
       white-space: nowrap;
-      font-size: 0.44em;
-      font-weight: 500;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1em;
+      font-weight: 400;
       line-height: 1;
-      letter-spacing: 0.005em;
+      letter-spacing: -0.02em;
     }
 
     @media (prefers-reduced-motion: reduce) {

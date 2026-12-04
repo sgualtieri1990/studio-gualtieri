@@ -96,7 +96,7 @@ h1, h2, h3, p { margin: 0; }
 .kicker span, .little-flower { color: #f28a68; }
 .button { background: #f28a68; color: #193f3c !important; border-radius: 6px; }
 .hero-image { min-height: 480px; border-radius: 4px; background: #3c5550; box-shadow: none; overflow: visible; }
-.hero-image img { border-radius: 4px; }
+.hero-image img { position: absolute; inset: 0; object-fit: contain; border-radius: 4px; }
 .image-badge { background: #f28a68; color: #173d3a; }
 .ribbon { background: #267c75; color: #e9f8f5; }
 .ribbon span { color: #ffad8c; }
@@ -169,3 +169,33 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 800px) { .contact { grid-template-columns: 1fr; padding: 75px 6%; } .contact-stamp { display: none; } }
 @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .choice:hover span { transform: none; } }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 0; padding: 0; }
+.hero-image { grid-area: 1 / 1; width: 100%; aspect-ratio: 16 / 9; min-height: 0; margin: 0; overflow: hidden; border-radius: 0; }
+.hero-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 30, 28, .9), rgba(14, 30, 28, .55) 50%, rgba(14, 30, 28, .12)); }
+.hero-image img { object-fit: cover; object-position: center 52%; border-radius: 0; }
+.hero-copy { grid-area: 1 / 1; align-self: center; padding: clamp(50px, 7vw, 100px) 6%; text-shadow: 0 2px 14px #0008; }
+.hero h1 { max-width: 750px; }
+.hero-text { max-width: 590px; }
+.hero-foot { margin-top: 40px; }
+@media (max-width: 650px) {
+  .hero { padding: 0; }
+  .hero-image { aspect-ratio: auto; }
+  .hero-image::after { background: linear-gradient(90deg, rgba(14, 30, 28, .88), rgba(14, 30, 28, .5)); }
+  .hero-copy { padding: 65px 6% 80px; }
+  .hero h1 { font-size: clamp(2.8rem, 11vw, 5rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy { animation: none; }
+  .hero-image img { animation: hero-breathe 18s ease-in-out infinite alternate; }
+  .hero-copy .kicker { animation: rise-in .7s both; }
+  .hero h1 { animation: rise-in .9s .15s both; }
+  .hero h1 em { display: inline-block; animation: story-float 4s ease-in-out 1s infinite; }
+  .hero-text { animation: rise-in .8s .35s both; }
+  .hero-actions, .hero-foot { animation: rise-in .8s .5s both; }
+  .image-caption { animation: caption-float 5s ease-in-out infinite; }
+}
+@keyframes hero-breathe { from { transform: scale(1); } to { transform: scale(1.045); } }
+@keyframes story-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes caption-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }

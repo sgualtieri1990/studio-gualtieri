@@ -1,13 +1,15 @@
-<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
-
-<app-ambience />
-
-<app-cursor />
-<app-scroll-progress />
-<app-nav />
+@if (!standaloneShowcase()) {
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+  <app-ambience />
+  <app-cursor />
+  <app-scroll-progress />
+  <app-nav />
+}
 
 <main id="inhalt">
   <router-outlet />
 </main>
 
-<app-site-footer />
+@if (!standaloneShowcase()) {
+  <app-site-footer />
+}

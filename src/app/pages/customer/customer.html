@@ -1,0 +1,40 @@
+<article class="customer shell">
+  <p class="eyebrow">SG Lab · Kundenvorschau</p>
+  @if (!loggedIn()) {
+    <h1 class="display--sm">Kundenbereich.</h1>
+    <p class="customer__intro">Willkommen zurück. Melde dich an, um Kataloge und das Portfolio anzusehen.</p>
+    <form class="login" (submit)="login($event)">
+      <p class="notice">Vorschau: Die Anmeldung ist nur eine Demo. Bitte keine echten Zugangsdaten eingeben.</p>
+      <label for="customer-email">E-Mail <span>(optional)</span></label>
+      <input id="customer-email" type="text" autocomplete="off" placeholder="E-Mail-Adresse" />
+      <label for="customer-password">Passwort <span>(optional)</span></label>
+      <input id="customer-password" type="password" autocomplete="off" placeholder="Passwort" />
+      <button class="btn btn--solid" type="submit">Zur Vorschau →</button>
+    </form>
+  } @else {
+    <div class="customer__heading">
+      <div>
+        <h1 class="display--sm">Willkommen.</h1>
+        <p class="customer__intro">Deine Kataloge und dein Portfolio auf einen Blick.</p>
+      </div>
+      <button class="btn" type="button" (click)="logout()">Abmelden</button>
+    </div>
+    <p class="notice">Vorschau ohne echten Zugriffsschutz. Alle Inhalte und Preise sind Beispiele.</p>
+    <section class="customer__section" aria-labelledby="catalog-title">
+      <p class="eyebrow">01 · Downloads</p>
+      <h2 id="catalog-title">Kataloge</h2>
+      <div class="customer__row">
+        <div><h3>BINDE</h3><p>Musterdatei für die Kundenvorschau</p></div>
+        <a class="btn" href="/kataloge/binde-muster.txt" download>Musterdokument herunterladen ↓</a>
+      </div>
+    </section>
+    <section class="customer__section" aria-labelledby="portfolio-title">
+      <p class="eyebrow">02 · Übersicht</p>
+      <h2 id="portfolio-title">Portfolio &amp; Preise</h2>
+      <p class="customer__intro">Beispielpreise zur Veranschaulichung, keine verbindlichen Angebote.</p>
+      <div class="customer__row"><h3>Web</h3><span>ab 1.500 €</span></div>
+      <div class="customer__row"><h3>Software</h3><span>ab 3.000 €</span></div>
+      <div class="customer__row"><h3>API &amp; Integration</h3><span>ab 1.000 €</span></div>
+    </section>
+  }
+</article>

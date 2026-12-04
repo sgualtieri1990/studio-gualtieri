@@ -1,0 +1,75 @@
+<main class="food" [class.food--miso]="selectedIndex() === 1" [class.food--daybreak]="selectedIndex() === 2">
+  <div class="demo-bar">
+    <span>Food & Gastronomie <span class="demo-bar__muted">/ Design-Kollektion</span></span>
+    <span>3 Konzepte, ein guter Geschmack <span aria-hidden="true">✳</span></span>
+  </div>
+
+  <header class="topbar">
+    <a class="wordmark" href="#food-start" aria-label="Zum Anfang">{{ concept().name }}<span>✳</span></a>
+    <nav aria-label="Seitennavigation">
+      <a href="#food-menu">Die Karte</a>
+      <a href="#food-story">Über uns</a>
+      <a class="topbar__button" href="#food-contact">Vorbeikommen <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <section class="hero" id="food-start" aria-labelledby="food-title">
+    <div class="hero__copy">
+      <p class="eyebrow-food"><span class="dot"></span> {{ concept().kind }} · {{ concept().city }}</p>
+      <h1 id="food-title">{{ concept().headline }}<br><em>{{ concept().accent }}</em></h1>
+      <p class="hero__description">{{ concept().description }}</p>
+      <div class="hero__actions">
+        <a class="primary-button" href="#food-menu">Entdecke die Karte <span aria-hidden="true">↗</span></a>
+        <span class="hero__hours">{{ concept().hours }}<br>Für alle, die Genuss lieben.</span>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <img [src]="concept().image" [alt]="concept().imageAlt">
+      <div class="hero__stamp" aria-hidden="true">GUTER<br>GESCHMACK<br>✳</div>
+      <span class="hero__caption">GOOD FOOD, GOOD MOOD · {{ concept().city }}</span>
+    </div>
+    <span class="hero__side" aria-hidden="true">SCROLLEN & GENIESSEN ↓</span>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div>GUTES ESSEN ✳ GUTE MENSCHEN ✳ GUTE ZEITEN ✳ GUTES ESSEN ✳ GUTE MENSCHEN ✳ GUTE ZEITEN ✳</div></div>
+
+  <section class="concepts" aria-labelledby="concept-title">
+    <div><p class="section-label">01 / DIE KOLLEKTION</p><h2 id="concept-title">Drei Ideen.<br><em>Viel Appetit.</em></h2></div>
+    <div class="concepts__right"><p>Von der ersten Idee bis zum letzten Bissen: Entdecke drei fiktive Gastro-Welten mit ganz eigenem Charakter.</p>
+      <div class="concept-switcher" role="group" aria-label="Gastronomie-Konzept wählen">
+        @for (item of concepts; track item.name; let i = $index) {
+          <button type="button" [class.is-active]="selectedIndex() === i" [attr.aria-pressed]="selectedIndex() === i" (click)="selectConcept(i)">
+            <span>0{{ i + 1 }}</span><strong>{{ item.name }}</strong><span aria-hidden="true">↗</span>
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="food-menu" aria-labelledby="menu-title">
+    <div class="menu__heading"><div><p class="section-label">02 / FRISCH AUF DEM TISCH</p><h2 id="menu-title">Ein kleiner<br><em>Vorgeschmack.</em></h2></div><p>Lieblingsgerichte, die nach mehr schmecken. Hier kommt eine kleine Auswahl aus unserer Karte.</p></div>
+    <div class="filters" role="group" aria-label="Speisekarte filtern">
+      @for (item of categories; track item) {
+        <button type="button" [class.is-active]="category() === item" [attr.aria-pressed]="category() === item" (click)="category.set(item)">{{ item }}</button>
+      }
+    </div>
+    <div class="dishes" aria-live="polite">
+      @for (dish of dishes(); track dish.name) {
+        <article class="dish"><div><span class="dish__category">{{ dish.category }}</span><h3>{{ dish.name }}</h3><p>{{ dish.detail }}</p></div><span class="dish__price">{{ dish.price }} €</span></article>
+      }
+    </div>
+    <p class="menu__note">Eine Kostprobe unseres Konzepts · Alle Angaben sind beispielhaft.</p>
+  </section>
+
+  <section class="story" id="food-story">
+    <p class="section-label">03 / UNSERE PHILOSOPHIE</p>
+    <p class="story__quote">„Am besten schmeckt’s, <em>wenn man zusammen am Tisch sitzt.</em>“</p>
+    <div class="story__bottom"><span>✳</span><p>Gute Zutaten. Offene Türen. Und immer Platz für eine Geschichte mehr.</p><span>SEIT IMMER FÜR EUCH DA ↗</span></div>
+  </section>
+
+  <footer class="footer" id="food-contact">
+    <div><p class="section-label">LUST AUF MEHR?</p><h2>Wir sehen uns<br><em>am Tisch.</em></h2><p>{{ concept().hours }} · {{ concept().city }}</p><p class="footer__note">Ein fiktives Showcase-Konzept – keine echte Reservierung möglich.</p></div>
+    <a href="#food-start" class="footer__back">Zurück nach oben ↑</a>
+    <div class="footer__bottom"><strong>{{ concept().name }} ✳</strong><span>MIT LIEBE ZUM GENUSS GEMACHT.</span><span>FOOD SHOWCASE / 2026</span></div>
+  </footer>
+</main>

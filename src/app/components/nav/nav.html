@@ -40,6 +40,18 @@
           </a>
         </li>
       }
+      <li class="sheet__item" [style.--i]="links.length">
+        <a routerLink="/portfolio" (click)="close()" data-cursor="Portfolio">
+          <span class="sheet__index mono">0{{ links.length + 1 }}</span>
+          <span class="sheet__label">Portfolio</span>
+        </a>
+      </li>
+      <li class="sheet__item" [style.--i]="links.length + 1">
+        <a routerLink="/showcases" (click)="close()" data-cursor="Showcases">
+          <span class="sheet__index mono">0{{ links.length + 2 }}</span>
+          <span class="sheet__label">Showcases</span>
+        </a>
+      </li>
     </ul>
   </nav>
 

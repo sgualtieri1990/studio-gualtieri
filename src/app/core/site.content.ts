@@ -122,6 +122,17 @@ export const site = {
 /** Personalisierte Pitch-Seiten: /fuer/:slug an den Betrieb schicken. */
 export const showcases: Showcase[] = [
   {
+    slug: 'tierpsychologie-hagemeister',
+    business: 'Tierpsychologie Hagemeister',
+    city: 'Main-Taunus-Gebiet',
+    currentUrl: 'https://www.tierpsychologe-hagemeister.de/',
+    prototypeUrl: '/portfolio/tierpsychologie-hagemeister',
+    seed: 24,
+    palette: 'citron',
+    hook: 'Für ein entspanntes Miteinander — und eine Website, die genauso viel Herz zeigt.',
+    offer: 'Gefällt dir die Richtung? Gemeinsam machen wir aus dem Entwurf deine neue Website.',
+  },
+  {
     slug: 'beispiel-pizzeria',
     business: 'Pizzeria Romano',
     city: 'Vohwinkel',

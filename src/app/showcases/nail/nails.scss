@@ -126,13 +126,14 @@ h2 em { color: #d82c79; font-family: Georgia, serif; font-weight: 400; }
 .appointment-intro > p:not(.eyebrow) { max-width: 410px; margin-top: 1.8rem; color: #fff8f8; line-height: 1.7; }
 .appointment-detail { margin-top: 3rem; color: #ffb8d5; font-size: .7rem; font-weight: 800; letter-spacing: .12em; line-height: 2; }
 .appointment-detail span { float: left; margin-right: 1rem; font-size: 2.5rem; line-height: 1; }
-.appointment-form { padding: clamp(1.5rem, 4vw, 3rem); background: white; color: #242025; border-radius: 1.2rem; box-shadow: 0 20px 55px rgba(80, 35, 54, .1); }
+.appointment-form { min-width: 0; padding: clamp(1.5rem, 4vw, 3rem); background: white; color: #242025; border-radius: 1.2rem; box-shadow: 0 20px 55px rgba(80, 35, 54, .1); }
 .appointment-form-title { margin-bottom: 1.8rem; font-size: .7rem; font-weight: 800; letter-spacing: .13em; }
 .appointment-form-title span { color: #d82c79; }
 .appointment-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-.appointment-fields label { display: grid; gap: .55rem; font-size: .75rem; font-weight: 700; }
+.appointment-fields label { display: grid; min-width: 0; gap: .55rem; font-size: .75rem; font-weight: 700; }
 .appointment-full { grid-column: 1 / -1; }
-.appointment-fields input { width: 100%; min-width: 0; padding: 1rem; border: 1px solid #e6ccd6; border-radius: .4rem; background: #fff8fa; color: #242025; font: inherit; }
+.appointment-fields input { display: block; width: 100%; min-width: 0; max-width: 100%; padding: 1rem; border: 1px solid #e6ccd6; border-radius: .4rem; background: #fff8fa; color: #242025; font: inherit; }
+.appointment-fields input[type='date'], .appointment-fields input[type='time'] { -webkit-appearance: none; appearance: none; }
 .appointment-fields input:focus-visible { outline: 3px solid #d82c79; outline-offset: 2px; }
 .appointment-note { margin-top: 1.5rem; color: #67525b; font-size: .75rem; line-height: 1.6; }
 .appointment-form .button:disabled { cursor: not-allowed; opacity: .6; transform: none; }
@@ -157,6 +158,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #d82c79; outline-offs
 @media (max-width: 750px) { .stats-heading { display: block; } .stats-heading > p { margin-top: 1.5rem; } .stats-grid { grid-template-columns: 1fr; } .stats-card { min-height: 0; } .stats-grid strong { margin-top: 1rem; } }
 @media (max-width: 750px) { .instagram-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } }
 @media (max-width: 750px) { .appointment { grid-template-columns: 1fr; } .appointment-fields { grid-template-columns: 1fr; } .appointment-full { grid-column: auto; } }
+@media (max-width: 750px) { .whatsapp-float { justify-content: center; width: 3.5rem; height: 3.5rem; padding: 0; } .whatsapp-float span { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; } }
 @media (prefers-reduced-motion: reduce) { .instagram-grid img { transition: none; } .instagram-grid figure:hover img { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .whatsapp-float { transition: none; } .whatsapp-float:hover { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .button, .offer-card, .gallery-grid img, .service-grid article, .stats-card, .stats-bottom a span { transition: none; } .button:hover, .offer-card:hover, .gallery-grid figure:hover img, .service-grid article:hover, .stats-bottom a:hover span { transform: none; } .hero-visual img, .hero-copy, .visual-label, .offer-card, .stats-grid > div, .service-grid article, .gallery-grid figure, .studio-details { animation: none; } }

@@ -29,6 +29,17 @@ export const routes: Routes = [
     data: { standaloneShowcase: true },
   },
   {
+    path: 'portfolio/nails-by-svetlana/angebot',
+    redirectTo: '/portfolio/nails-by-svetlana#angebote',
+    pathMatch: 'full',
+  },
+  {
+    path: 'portfolio/nails-by-svetlana',
+    loadComponent: () => import('./showcases/nail/nails').then((m) => m.Nails),
+    title: 'Nails by Svetlana — Wuppertal',
+    data: { standaloneShowcase: true },
+  },
+  {
     path: 'tierpsychologie-hagemeister',
     redirectTo: 'portfolio/tierpsychologie-hagemeister',
     pathMatch: 'full',

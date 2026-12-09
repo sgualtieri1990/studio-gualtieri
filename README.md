@@ -57,3 +57,11 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+# Instagram-Portfolio im Nails-Showcase
+
+Das Showcase zeigt derzeit eine statische, gekennzeichnete Vorschau mit Beispielbildern und ruft die API nicht auf. Der folgende Zugang ist nur für eine spätere Live-Integration relevant.
+
+Die vorbereitete API verwendet Instagram Login. Sie benötigt die Zustimmung der Kontoinhaberin, ein professionelles Instagram-Konto und ein für dieses Konto autorisiertes Token mit `instagram_business_basic`. Das Token ausschließlich serverseitig als `INSTAGRAM_ACCESS_TOKEN` in den Vercel-Umgebungsvariablen setzen, niemals im Repository oder im Angular-Bundle. Danach neu deployen. Ein ablaufendes Token muss rechtzeitig erneuert beziehungsweise der Zugang erneut autorisiert werden.
+
+Die Vercel-Funktion `/api/instagram` liefert bis zu neun Einzelbilder und Video-Vorschaubilder; Karussells werden derzeit ausgelassen. Für eine Live-Integration müsste das Frontend wieder mit der Funktion verbunden werden und Fehler behandeln. `npm start` startet nur Angular und nicht die Vercel-Funktion; für einen vollständigen lokalen Test ist eine passende Vercel-Entwicklungsumgebung mit Token erforderlich. Vor Veröffentlichung Nutzungsrechte und Datenschutzhinweise für Instagram-Bilder prüfen.

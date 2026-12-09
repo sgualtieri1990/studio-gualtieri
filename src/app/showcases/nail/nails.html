@@ -1,0 +1,132 @@
+<div class="nails-page" id="start" (click)="scrollToCurrentFragment($event)">
+  <header class="topbar">
+    <a class="logo" routerLink="/portfolio/nails-by-svetlana" fragment="start" aria-label="Nails by Svetlana in Wuppertal – zum Seitenanfang">
+      <img src="/media/logo-svetlana-01.png" alt="">
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <a routerLink="/portfolio/nails-by-svetlana" fragment="angebote">Angebot</a>
+      <a routerLink="/portfolio/nails-by-svetlana" fragment="instagram">Galerie</a>
+      <a routerLink="/portfolio/nails-by-svetlana" fragment="studio">Das Studio</a>
+      <a class="nav-contact" routerLink="/portfolio/nails-by-svetlana" fragment="kontakt">Kontakt <span>↗</span></a>
+      <a class="instagram-link" href="https://www.instagram.com/s.gambarli/" target="_blank" rel="noopener noreferrer" aria-label="Nails by Svetlana auf Instagram (öffnet in neuem Tab)"><img src="/media/nails-instagram.svg" alt=""></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-visual" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1800&q=85" alt="">
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">NAILS BY SVETLANA <span>✦</span> WUPPERTAL</p>
+        <h1 id="hero-title">BE SHINY,<br><span>BE YOU.</span></h1>
+        <p class="hero-text">Schöne Nägel, Zeit für dich und ein bisschen mehr Glanz im Alltag. Willkommen in deinem Home-Studio in Wuppertal-Vohwinkel.</p>
+        <a class="button" routerLink="/portfolio/nails-by-svetlana" fragment="angebote">Angebot entdecken <span>↗</span></a>
+        <a class="button" routerLink="/portfolio/nails-by-svetlana" fragment="wunschtermin">Termin vereinbaren <span>↗</span></a>
+        <p class="hero-note">MANIKÜRE & PEDIKÜRE <span>✦</span> MIT LIEBE ZUM DETAIL</p>
+      </div>
+      <span class="visual-label" aria-hidden="true">A LITTLE<br><strong>SELF LOVE</strong> ✳</span>
+    </section>
+
+    <div class="ticker" aria-hidden="true">MANIKÜRE <span>✦</span> PEDIKÜRE <span>✦</span> SELF CARE <span>✦</span> MANIKÜRE <span>✦</span> PEDIKÜRE <span>✦</span> SELF CARE</div>
+
+    <section class="stats" aria-label="Das Studio in Zahlen">
+      <div class="stats-heading">
+        <div><p class="eyebrow">A LITTLE LOVE IN NUMBERS <span>✦</span></p><h2>Schönheit liegt<br>im <em>Detail.</em></h2></div>
+        <p>Ein bisschen Farbe, ganz viel Gefühl und Zeit nur für dich. Denn die schönsten Looks beginnen mit einem guten Gefühl.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stats-card"><span class="stats-index">01 / HANDS <i aria-hidden="true">✳</i></span><strong>+350</strong><span class="stats-label">Maniküre</span><p>Für Hände, die deine Geschichte erzählen.</p></div>
+        <div class="stats-card"><span class="stats-index">02 / FEET <i aria-hidden="true">✦</i></span><strong>+270</strong><span class="stats-label">Pediküre</span><p>Ein kleiner Moment, nur für dich.</p></div>
+        <div class="stats-card"><span class="stats-index">03 / SELF LOVE <i aria-hidden="true">♡</i></span><strong>+100</strong><span class="stats-label">Care-Momente</span><p>Mit Liebe zum Detail und zu dir.</p></div>
+      </div>
+      <div class="stats-bottom"><p class="stats-note">Beispielzahlen für das Designkonzept</p><a routerLink="/portfolio/nails-by-svetlana" fragment="angebot">Entdecke deine Auszeit <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section class="studio section" id="studio">
+      <video class="studio-video" autoplay muted loop playsinline aria-hidden="true" preload="metadata">
+        <source src="/media/nails-studio-background.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+      </video>
+      <p class="eyebrow">KLEIN, FEIN & PERSÖNLICH <span>✦</span></p>
+      <h2>Ein Platz nur <em>für dich.</em></h2>
+      <p>In meinem Home-Studio in Wuppertal-Vohwinkel darfst du ankommen, entspannen und dir etwas Gutes tun. 🖤</p>
+      <div class="studio-details"><span>📍 Wuppertal – Vohwinkel</span><span>✨ Sterile Instrumente</span><span>🖤 Home-Studio</span></div>
+    </section>
+
+    <section class="offers" id="angebote" aria-labelledby="offers-title">
+      <div class="offers-heading"><div><p class="eyebrow">FÜR NEUKUNDEN ✦</p><h2 id="offers-title">Hello, <em>beautiful.</em></h2></div><p>Drei kleine Einladungen für deinen persönlichen Glow.</p></div>
+      <p class="offers-notice">Designvorschau: Alle Angebote und Preise sind unverbindliche Beispiele und müssen von Svetlana bestätigt werden.</p>
+      <div class="offers-cards">
+        <article class="offer-card"><span class="offer-number">01 / HANDS</span><span class="offer-discount">−20 %</span><h3>Maniküre</h3><p>Klassische Maniküre ohne Lack – für gepflegte Hände und einen natürlichen Look.</p><div class="offer-price"><del>30,00 €</del><strong>24,00 €</strong></div><p class="offer-price-note">Beispielpreis für Neukunden</p><a routerLink="/portfolio/nails-by-svetlana" fragment="wunschtermin">Wunschtermin vereinbaren ↗</a></article>
+        <article class="offer-card"><span class="offer-number">02 / FEET</span><span class="offer-discount">−20 %</span><h3>Pediküre</h3><p>Eine klassische Pediküre – eine kleine Auszeit für deine Füße.</p><div class="offer-price"><del>40,00 €</del><strong>32,00 €</strong></div><p class="offer-price-note">Beispielpreis für Neukunden</p><a routerLink="/portfolio/nails-by-svetlana" fragment="wunschtermin">Wunschtermin vereinbaren ↗</a></article>
+        <article class="offer-card featured"><span class="offer-number">03 / THE DUO</span><span class="offer-discount">−35 %</span><h3>Maniküre &amp; Pediküre</h3><p>Beide klassischen Behandlungen zusammen – für ein rundum gepflegtes Gefühl.</p><div class="offer-price"><del>70,00 €</del><strong>45,50 €</strong></div><p class="offer-price-note">Beispielpreis für Neukunden</p><a routerLink="/portfolio/nails-by-svetlana" fragment="wunschtermin">Wunschtermin vereinbaren ↗</a></article>
+      </div>
+      <p class="offers-footnote">Der Terminbereich ist ebenfalls eine Vorschau; eine Buchung oder Anfrage ist noch nicht möglich. Die Beispielpreise sind keine bestätigte Preisliste.</p>
+    </section>
+
+    <section class="services section" id="angebot">
+      <div><p class="eyebrow">FÜR DEINEN GLOW <span>✦</span></p><h2>Deine Auszeit.<br><em>Dein Moment.</em></h2></div>
+      <p class="section-intro">Ob gepflegte Hände oder schöne Füße: Hier dreht sich alles um dich und die kleinen Details, die den Unterschied machen.</p>
+      <div class="service-grid">
+        <article class="service-manicure"><span>01 / HANDS</span><h3>Maniküre</h3><p>Gepflegte Hände und Nägel für deinen ganz persönlichen Look.</p><b aria-hidden="true">↗</b></article>
+        <article class="service-pedicure"><span>02 / FEET</span><h3>Pediküre</h3><p>Eine kleine Auszeit für deine Füße – für ein rundum gutes Gefühl.</p><b aria-hidden="true">↗</b></article>
+      </div>
+      <a class="button" routerLink="/portfolio/nails-by-svetlana" fragment="angebote">Neukundenangebote entdecken <span>↗</span></a>
+    </section>
+
+    <section class="instagram section" id="instagram" aria-labelledby="instagram-title">
+      <div class="gallery-heading">
+        <div><p class="eyebrow">THE SOCIAL EDIT <span>✦</span> INSTAGRAM</p><h2 id="instagram-title">Nails mit <em>Persönlichkeit.</em></h2></div>
+        <p>Ein kleiner Vorgeschmack darauf, wie Svetlanas Instagram-Portfolio hier aussehen könnte.</p>
+      </div>
+      <div class="instagram-profile"><span class="instagram-avatar" aria-hidden="true">S</span><div><strong>&#64;s.gambarli</strong><span>Nails by Svetlana · Wuppertal</span></div><span class="instagram-preview">VORSCHAU ✦</span></div>
+      <div class="instagram-grid">
+        <figure><img src="/media/nails-look-05-gallery.jpg" alt="Model mit farbenfroher Maniküre" loading="lazy" decoding="async" width="591" height="900"><figcaption>COLOR YOUR DAY ♡</figcaption></figure>
+        <figure><img src="/media/nails-feet-01-gallery.jpg" alt="Füße vor hellem Hintergrund" loading="lazy" decoding="async" width="506" height="900"><figcaption>FOOT CARE ✦</figcaption></figure>
+        <figure><img src="/media/nails-look-06-gallery.jpg" alt="Beauty-Porträt mit gelber Maniküre" loading="lazy" decoding="async" width="724" height="900"><figcaption>NAIL LOVE ✦</figcaption></figure>
+        <figure><img src="/media/nails-feet-02-gallery.jpg" alt="Füße mit elegantem Braut-Look" loading="lazy" decoding="async" width="600" height="900"><figcaption>BRIDAL MOMENTS ♡</figcaption></figure>
+        <figure><img src="/media/nails-look-02-gallery.jpg" alt="Brünettes Model mit glamourösem Look" loading="lazy" decoding="async" width="600" height="900"><figcaption>GOLDEN MOMENTS ♡</figcaption></figure>
+        <figure><img src="/media/nails-feet-03-gallery.jpg" alt="Gepflegte Füße mit farbiger Pediküre" loading="lazy" decoding="async" width="506" height="900"><figcaption>HAPPY FEET ✦</figcaption></figure>
+        <figure><img src="/media/nails-look-03-gallery.jpg" alt="Blondes Model mit elegantem Look" loading="lazy" decoding="async" width="772" height="900"><figcaption>SOFT & BEAUTIFUL ✦</figcaption></figure>
+        <figure><img src="/media/nails-feet-04-gallery.jpg" alt="Entspannender Spa-Moment in einem Blütenbad" loading="lazy" decoding="async" width="600" height="900"><figcaption>TIME TO RELAX ♡</figcaption></figure>
+        <figure><img src="/media/nails-look-04-gallery.jpg" alt="Beauty-Porträt mit farbiger Maniküre" loading="lazy" decoding="async" width="893" height="900"><figcaption>YOUR KIND OF GLOW ♡</figcaption></figure>
+        <figure><img src="/media/nails-feet-05-gallery.jpg" alt="Braut mit Blumenstrauß und gepflegten Füßen" loading="lazy" decoding="async" width="600" height="900"><figcaption>WEDDING GLOW ✦</figcaption></figure>
+      </div>
+      <p class="instagram-message">Designvorschau mit Beispielbildern – keine echten Instagram-Beiträge oder Kundenarbeiten.</p>
+      <a class="button" href="https://www.instagram.com/s.gambarli/" target="_blank" rel="noopener noreferrer">&#64;s.gambarli auf Instagram <span>↗</span></a>
+    </section>
+
+    <section class="appointment section" id="wunschtermin" aria-labelledby="appointment-title">
+      <div class="appointment-intro">
+        <p class="eyebrow">ZEIT FÜR DICH <span>✦</span></p>
+        <h2 id="appointment-title">Dein Wunsch<span>termin.</span></h2>
+        <p>Ein Moment nur für dich: Wähle dein Wunschdatum und deine Uhrzeit und hinterlasse deine Kontaktdaten.</p>
+        <div class="appointment-detail"><span aria-hidden="true">♡</span> MANIKÜRE & PEDIKÜRE<br>WUPPERTAL – VOHWINKEL</div>
+      </div>
+      <form class="appointment-form" aria-describedby="appointment-note" (submit)="$event.preventDefault()">
+        <p class="appointment-form-title">LET'S MAKE IT A DATE <span>✦</span></p>
+        <div class="appointment-fields">
+          <label>Wunschdatum <input type="date" name="datum" required></label>
+          <label>Wunschuhrzeit <input type="time" name="uhrzeit" required></label>
+          <label class="appointment-full">Name <input type="text" name="name" autocomplete="name" placeholder="Dein Name" required></label>
+          <label>E-Mail <input type="email" name="email" autocomplete="email" placeholder="deine@email.de" required></label>
+          <label>Telefonnummer <input type="tel" name="telefon" autocomplete="tel" placeholder="Deine Telefonnummer" required></label>
+        </div>
+        <p id="appointment-note" class="appointment-note">Designvorschau: Deine Angaben werden nicht versendet oder gespeichert. Eine Terminbuchung ist noch nicht möglich.</p>
+        <button class="button" type="button" disabled>Termin anfragen <span>↗</span></button>
+      </form>
+    </section>
+
+    <section class="contact section" id="kontakt">
+      <p class="eyebrow">LET'S GET IN TOUCH <span>✦</span></p>
+      <h2>Ready for <em>your glow?</em></h2>
+      <p>Du möchtest mehr erfahren oder einen Termin vereinbaren? Kontaktiere Svetlana über WhatsApp oder Instagram.</p>
+      <p class="contact-note">WhatsApp / Instagram · Kontaktdaten folgen</p>
+    </section>
+  </main>
+  <a class="whatsapp-float" routerLink="/portfolio/nails-by-svetlana" fragment="kontakt" aria-label="WhatsApp-Vorschau – Kontaktinformationen ansehen">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.8c-.2-.1-1.2-.6-1.4-.7-.2-.1-.4-.1-.5.1-.2.2-.6.7-.7.8-.1.1-.3.1-.5 0a6.6 6.6 0 0 1-3.3-2.9c-.2-.3.2-.3.5-.9.1-.1 0-.3 0-.4l-.6-1.4c-.2-.4-.3-.3-.5-.3h-.4c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2 1 2.4a9.1 9.1 0 0 0 3.5 3.1c1.7.7 2 .7 2.7.6.4-.1 1.2-.5 1.4-1 .2-.5.2-.9.2-1 0-.2-.2-.3-.4-.4Z"/></svg>
+    <span>WhatsApp <small>Vorschau</small></span>
+  </a>
+  <footer><span>NAILS BY SVETLANA · WUPPERTAL</span><a routerLink="/showcases">← Zur Showcase-Übersicht</a><span>Designkonzept by Stefano Gualtieri</span><a class="instagram-link" href="https://www.instagram.com/s.gambarli/" target="_blank" rel="noopener noreferrer" aria-label="Nails by Svetlana auf Instagram (öffnet in neuem Tab)"><img src="/media/nails-instagram.svg" alt=""></a></footer>
+</div>
